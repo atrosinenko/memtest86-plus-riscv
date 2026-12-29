@@ -18,8 +18,9 @@ OPTIMIZED_SNIPPET void addr_tst2_snippet1(uint32_t *p, uint32_t *pe)
 		"sw %1, 0(%1)\n"
 		"addi %1, %1, 4\n"
 		"bleu %1, %2, .tst2_1_store\n"
-		: "=r"(p) // `p` is changed
+		: "=&r"(p) // `p` is changed
 		: "0" (p), "r" (pe)
+		: "memory"
 	);
 }
 
@@ -95,8 +96,9 @@ OPTIMIZED_SNIPPET void movinv1_snippet1(uint32_t *p, uint32_t *pe, uint32_t p1)
 		"sw %3, 0(%1)\n"
 		"addi %1, %1, 4\n"
 		"bleu %1, %2, .movinv1_1_store\n"
-		: "=r"(p) // `p` is changed
+		: "=&r"(p) // `p` is changed
 		: "0"(p), "r"(pe), "r"(p1)
+		: "memory"
 	);
 }
 
@@ -169,10 +171,10 @@ OPTIMIZED_SNIPPET void movinv32_snippet1(
 		".movinv32_1_continue:\n"
 		"addi %2, %2, 4\n"
 		"bleu %2, %6, .movinv32_1_store\n"
-		: "=r"(k), "=r"(pat), "=r"(p) // `p` is changed
+		: "=&r"(k), "=&r"(pat), "=&r"(p) // `p` is changed
 		: "0"(k), "1"(pat), "2"(p),
 		  /* %6 */ "r"(pe), "r"(sval), "r"(lb)
-		: "t0"
+		: "t0", "memory"
 	);
 
 	*p_k = k;
@@ -298,8 +300,9 @@ OPTIMIZED_SNIPPET void modtst_snippet1(
 		"sw %3, 0(%1)\n"
 		"addi %1, %1, %4\n"
 		"bleu %1, %2, .modtst_1_store\n"
-		: "=r"(p)  // `p` is changed
+		: "=&r"(p)  // `p` is changed
 		: "0"(p), "r"(pe), "r"(p1), "I"(MOD_SZ)
+		: "memory"
 	);
 
 	*p_p = p;
@@ -323,8 +326,9 @@ OPTIMIZED_SNIPPET void modtst_snippet2(
 		".modtst_2_continue:\n"
 		"addi %3, %3, 4\n"
 		"bleu %3, %4, .modtst_2_loop\n"
-		: "=r"(k), "=r"(p) // `p` is changed
+		: "=&r"(k), "=&r"(p) // `p` is changed
 		: /* %2 */ "0"(k),  "1"(p), /* %4 */ "r"(pe), "r"(p2), /* %6 */ "r"(offset), "r"(MOD_SZ - 1)
+		: "memory"
 	);
 	*p_k = k;
 }
